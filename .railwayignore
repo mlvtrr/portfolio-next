@@ -1,0 +1,12 @@
+# Railway ignore - fichiers à ne pas déployer
+
+node_modules
+.next
+.git
+.env.local
+.DS_Store
+*.log
+.cache
+coverage
+.vscode
+.idea

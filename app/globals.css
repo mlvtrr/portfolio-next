@@ -1,0 +1,403 @@
+/**
+ * =============================================================================
+ * GLOBALS.CSS - Styles globaux pour Mael.Dev Portfolio
+ * =============================================================================
+ *
+ * Ce fichier contient :
+ * 1. Configuration Tailwind CSS
+ * 2. Variables CSS personnalisées
+ * 3. Styles de base (reset + typographie)
+ * 4. Utilitaires glassmorphism
+ * 5. Texture de bruit (noise)
+ * 6. Animations et transitions globales
+ * 7. Styles de formulaire
+ * 8. Utilitaires de scrollbar
+ */
+
+/* =============================================================================
+   1. TAILWIND CSS LAYERS
+   ============================================================================= */
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* =============================================================================
+   2. VARIABLES CSS PERSONNALISÉES
+   ============================================================================= */
+
+:root {
+  /* Couleurs de base */
+  --color-background: #09090b;
+  --color-background-secondary: #18181b;
+  --color-background-tertiary: #27272a;
+
+  /* Couleur d'accent */
+  --color-accent: #f97316;
+  --color-accent-light: #fb923c;
+  --color-accent-dark: #ea580c;
+
+  /* Couleurs de texte */
+  --color-foreground: #fafafa;
+  --color-foreground-secondary: #a1a1aa;
+  --color-foreground-muted: #71717a;
+
+  /* Bordures */
+  --color-border: rgba(255, 255, 255, 0.08);
+  --color-border-hover: rgba(255, 255, 255, 0.15);
+
+  /* Transitions */
+  --transition-fast: 150ms ease;
+  --transition-base: 300ms ease;
+  --transition-slow: 500ms ease;
+
+  /* Border radius */
+  --radius-sm: 0.375rem;
+  --radius-md: 0.5rem;
+  --radius-lg: 0.75rem;
+  --radius-xl: 1rem;
+  --radius-2xl: 1.5rem;
+}
+
+/* =============================================================================
+   3. STYLES DE BASE
+   ============================================================================= */
+
+@layer base {
+  /* Reset et configuration de base */
+  html {
+    scroll-behavior: smooth;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  body {
+    @apply bg-background text-foreground;
+    font-feature-settings: 'rlig' 1, 'calt' 1;
+  }
+
+  /* Sélection de texte avec couleur accent */
+  ::selection {
+    @apply bg-accent/30 text-foreground;
+  }
+
+  /* Focus visible pour accessibilité */
+  :focus-visible {
+    @apply outline-none ring-2 ring-accent ring-offset-2 ring-offset-background;
+  }
+
+  /* Liens de base */
+  a {
+    @apply transition-colors duration-200;
+  }
+
+  /* Headings avec poids et tracking */
+  h1, h2, h3, h4, h5, h6 {
+    @apply font-semibold tracking-tight text-foreground;
+  }
+
+  /* Paragraphes */
+  p {
+    @apply text-foreground-secondary leading-relaxed;
+  }
+
+  /* Code inline */
+  code {
+    @apply font-mono text-sm bg-background-secondary px-1.5 py-0.5 rounded;
+  }
+
+  /* Images responsive par défaut */
+  img {
+    @apply max-w-full h-auto;
+  }
+}
+
+/* =============================================================================
+   4. UTILITAIRES GLASSMORPHISM
+   ============================================================================= */
+
+@layer components {
+  /* Glassmorphism standard */
+  .glass {
+    @apply bg-background-secondary/70 backdrop-blur-xl;
+    border: 1px solid rgba(255, 255, 255, 0.05);
+  }
+
+  /* Glassmorphism plus subtil */
+  .glass-subtle {
+    @apply bg-background-secondary/50 backdrop-blur-lg;
+    border: 1px solid rgba(255, 255, 255, 0.03);
+  }
+
+  /* Glassmorphism plus prononcé */
+  .glass-strong {
+    @apply bg-background-secondary/80 backdrop-blur-2xl;
+    border: 1px solid rgba(255, 255, 255, 0.08);
+  }
+
+  /* Card avec effet glass */
+  .glass-card {
+    @apply glass rounded-2xl p-6 transition-all duration-300;
+  }
+
+  .glass-card:hover {
+    @apply bg-background-secondary/80;
+    border-color: rgba(255, 255, 255, 0.1);
+  }
+}
+
+/* =============================================================================
+   5. TEXTURE DE BRUIT (NOISE)
+   ============================================================================= */
+
+@layer utilities {
+  /* Overlay de bruit subtil pour texture */
+  .noise-overlay {
+    position: relative;
+  }
+
+  .noise-overlay::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background-image: url('/noise.svg');
+    background-repeat: repeat;
+    opacity: 0.025;
+    pointer-events: none;
+    z-index: 1;
+  }
+
+  /* Version plus intense du bruit */
+  .noise-overlay-strong::before {
+    opacity: 0.04;
+  }
+}
+
+/* =============================================================================
+   6. ANIMATIONS ET TRANSITIONS
+   ============================================================================= */
+
+@layer utilities {
+  /* Animation d'entrée pour les éléments */
+  .animate-enter {
+    animation: enter 0.6s ease-out forwards;
+  }
+
+  @keyframes enter {
+    from {
+      opacity: 0;
+      transform: translateY(20px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+
+  /* Délais d'animation pour séquences */
+  .animation-delay-100 { animation-delay: 100ms; }
+  .animation-delay-200 { animation-delay: 200ms; }
+  .animation-delay-300 { animation-delay: 300ms; }
+  .animation-delay-400 { animation-delay: 400ms; }
+  .animation-delay-500 { animation-delay: 500ms; }
+  .animation-delay-600 { animation-delay: 600ms; }
+
+  /* Transition pour tous les éléments interactifs */
+  .interactive {
+    @apply transition-all duration-300 ease-out;
+  }
+
+  /* Effet hover avec scale subtil */
+  .hover-lift {
+    @apply transition-transform duration-300 ease-out;
+  }
+
+  .hover-lift:hover {
+    @apply -translate-y-1;
+  }
+
+  /* Effet de glow sur hover */
+  .hover-glow {
+    @apply transition-shadow duration-300;
+  }
+
+  .hover-glow:hover {
+    @apply shadow-glow;
+  }
+}
+
+/* =============================================================================
+   7. STYLES DE FORMULAIRE
+   ============================================================================= */
+
+@layer components {
+  /* Input de base */
+  .input-base {
+    @apply w-full px-4 py-3 bg-background-secondary/50 border border-border rounded-xl;
+    @apply text-foreground placeholder:text-foreground-muted;
+    @apply transition-all duration-200;
+    @apply focus:outline-none focus:border-accent/50 focus:ring-2 focus:ring-accent/20;
+  }
+
+  .input-base:hover:not(:focus) {
+    @apply border-border-hover;
+  }
+
+  /* Textarea */
+  .textarea-base {
+    @apply input-base resize-none min-h-[120px];
+  }
+
+  /* Label */
+  .label-base {
+    @apply block text-sm font-medium text-foreground mb-2;
+  }
+
+  /* Error state */
+  .input-error {
+    @apply border-red-500/50 focus:border-red-500 focus:ring-red-500/20;
+  }
+
+  /* Message d'erreur */
+  .error-message {
+    @apply text-sm text-red-400 mt-1;
+  }
+}
+
+/* =============================================================================
+   8. UTILITAIRES DE SCROLLBAR
+   ============================================================================= */
+
+@layer utilities {
+  /* Scrollbar personnalisée */
+  .scrollbar-custom {
+    scrollbar-width: thin;
+    scrollbar-color: rgba(255, 255, 255, 0.1) transparent;
+  }
+
+  .scrollbar-custom::-webkit-scrollbar {
+    width: 6px;
+    height: 6px;
+  }
+
+  .scrollbar-custom::-webkit-scrollbar-track {
+    background: transparent;
+  }
+
+  .scrollbar-custom::-webkit-scrollbar-thumb {
+    background-color: rgba(255, 255, 255, 0.1);
+    border-radius: 3px;
+  }
+
+  .scrollbar-custom::-webkit-scrollbar-thumb:hover {
+    background-color: rgba(255, 255, 255, 0.2);
+  }
+
+  /* Masquer la scrollbar */
+  .scrollbar-hidden {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+  }
+
+  .scrollbar-hidden::-webkit-scrollbar {
+    display: none;
+  }
+}
+
+/* =============================================================================
+   9. UTILITAIRES ADDITIONNELS
+   ============================================================================= */
+
+@layer utilities {
+  /* Gradient text */
+  .gradient-text {
+    @apply bg-clip-text text-transparent;
+    @apply bg-gradient-to-r from-foreground via-accent to-accent-light;
+  }
+
+  /* Gradient background radial pour hero */
+  .gradient-hero {
+    background: radial-gradient(
+      ellipse 80% 50% at 50% -20%,
+      rgba(249, 115, 22, 0.15),
+      transparent
+    );
+  }
+
+  /* Ligne de séparation subtile */
+  .divider {
+    @apply h-px bg-gradient-to-r from-transparent via-border to-transparent;
+  }
+
+  /* Container avec max-width */
+  .container-custom {
+    @apply max-w-7xl mx-auto px-4 sm:px-6 lg:px-8;
+  }
+
+  /* Section padding standard */
+  .section-padding {
+    @apply py-20 md:py-28 lg:py-32;
+  }
+
+  /* Texte avec trait d'accent */
+  .accent-underline {
+    @apply relative inline-block;
+  }
+
+  .accent-underline::after {
+    content: '';
+    @apply absolute left-0 bottom-0 w-full h-0.5 bg-accent;
+    @apply origin-left scale-x-0 transition-transform duration-300;
+  }
+
+  .accent-underline:hover::after {
+    @apply scale-x-100;
+  }
+
+  /* Badge style */
+  .badge {
+    @apply inline-flex items-center px-3 py-1 text-xs font-medium;
+    @apply rounded-full bg-accent/10 text-accent border border-accent/20;
+  }
+
+  /* Désactiver toutes les animations */
+  .no-animation {
+    transition: none !important;
+    animation: none !important;
+    transform: none !important;
+  }
+
+  .no-animation * {
+    transition: none !important;
+    animation: none !important;
+    transform: none !important;
+  }
+
+  .no-animation:hover {
+    transition: none !important;
+    animation: none !important;
+    transform: none !important;
+  }
+
+  .no-animation *:hover {
+    transition: none !important;
+    animation: none !important;
+    transform: none !important;
+  }
+}
+
+/* =============================================================================
+   10. RESPONSIVE UTILITIES
+   ============================================================================= */
+
+@layer utilities {
+  /* Text balance pour les titres */
+  .text-balance {
+    text-wrap: balance;
+  }
+
+  /* Aspect ratio pour les images */
+  .aspect-project {
+    aspect-ratio: 16 / 10;
+  }
+}
